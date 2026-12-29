@@ -1,0 +1,19 @@
+{
+  "name": "opticlaude",
+  "version": "0.2.1",
+  "description": "All-in-one optimizer: shrinks tool output, maps the project, remembers past sessions, hands off automatically, routes subagents to the right model and catches fake test claims. Every feature sleeps until needed.",
+  "license": "MIT",
+  "keywords": [
+    "tokens",
+    "optimization",
+    "memory",
+    "handoff",
+    "model-routing"
+  ],
+  "author": {
+    "name": "yukl1mber",
+    "url": "https://github.com/yukl1mber"
+  },
+  "homepage": "https://github.com/yukl1mber/opti-claude",
+  "repository": "https://github.com/yukl1mber/opti-claude"
+}

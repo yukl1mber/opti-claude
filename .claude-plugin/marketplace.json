@@ -1,0 +1,13 @@
+{
+  "name": "opticlaude",
+  "owner": {
+    "name": "yukl1mber"
+  },
+  "plugins": [
+    {
+      "name": "opticlaude",
+      "source": "./",
+      "description": "All-in-one Claude Code optimizer whose features sleep until needed."
+    }
+  ]
+}
