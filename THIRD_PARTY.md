@@ -20,5 +20,5 @@
   > OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
   > SOFTWARE.
 
-- **RTK**, https://github.com/rtk-ai/rtk. Called as a separate program when installed; none of its code is included.
+- **RTK** 1.4.0, https://github.com/rtk-ai/rtk. `third_party/rtk/filters.json` and `filters.test.json` are its built-in command filters and their tests, converted from TOML to JSON with descriptions removed. `lib/commands.js` reimplements its filter engine in JavaScript. Apache License 2.0, full text in `third_party/rtk/LICENSE`. opticlaude is not affiliated with RTK.
 - **Headroom** and **context-mode** inspired the output shrinking. None of their code is included.

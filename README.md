@@ -16,8 +16,8 @@ Then type `opticlaude setup` as a normal message. This applies the settings belo
 | Feature | Wakes when |
 |---|---|
 | **Code Mode**: Claude reads and searches many files with one script, and only the answer enters the chat. Read-only sandbox, works in the app and the terminal | Claude needs several files at once |
-| **RTK** on shell commands, if [RTK](https://github.com/rtk-ai/rtk) is installed | A Bash command runs and RTK's own hook is not set up |
-| **Shrinks tool output**: minifies JSON, collapses repeats, hides lines already shown, keeps errors. The full text is saved to a file | Output is over 1,500 characters |
+| **Command filters**: 62 copied from [RTK](https://github.com/rtk-ai/rtk), plus `git`, `ls`, `grep` and `npm`. RTK itself is not needed | A successful Bash command prints over 600 characters |
+| **Shrinks tool output**: minifies JSON, collapses repeats, hides lines already shown, keeps errors. The full text is saved to a file | Output is over 600 characters |
 | **Repeat reads** show only what changed | A file is read again |
 | **Smaller screenshots** (60% scale) | Claude takes one in the app's browser |
 | **Folder map** | A session starts in a project |
@@ -50,6 +50,7 @@ Type these as a plain message. They use no model tokens.
 ## Limits
 
 - Plugins cannot switch the main session's model themselves. In the desktop app Claude is asked to do it, and the app may ask you to approve.
+- Hooks cannot shorten the output of commands that fail, so those arrive in full.
 - MCP servers stay connected; what sleeps is their tool definitions.
 - Code Mode needs Node 25 or newer, because older versions cannot block network access. It turns itself off if your settings deny reading some files. It cannot call other MCP tools.
 - `bench` measures tool output only, not system prompts, replies or images.

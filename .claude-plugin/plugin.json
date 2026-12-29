@@ -1,6 +1,6 @@
 {
   "name": "opticlaude",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "All-in-one optimizer: shrinks tool output, maps the project, remembers past sessions, hands off automatically, routes subagents to the right model and catches fake test claims. Every feature sleeps until needed.",
   "license": "MIT",
   "keywords": [

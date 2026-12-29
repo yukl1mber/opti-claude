@@ -1,5 +1,5 @@
 const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), os = require('os'), path = require('path');
-const { spawn, spawnSync } = require('child_process');
+const { spawn } = require('child_process');
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'oc-'));
 process.env.CLAUDE_CONFIG_DIR = path.join(dir, 'claude'); fs.mkdirSync(process.env.CLAUDE_CONFIG_DIR);
 const { dispatch } = require('../hooks/oc'), { file } = require('../lib/paths'), run = require('../mcp/run');
@@ -56,15 +56,6 @@ test('main model advice: only after setup, when the task needs another model, wh
   on('claude-opus-5-6', 150000); assert.equal(ask('m6', easy), undefined, 'too big to switch');
 });
 
-const hook = input => spawnSync(process.execPath, [path.join(root, 'hooks/oc.js')], { input: JSON.stringify(input), encoding: 'utf8', env: process.env });
-
-test('rtk is used once: here, or in the user\'s own hook', { skip: spawnSync('rtk', ['--version']).error && 'rtk not installed' }, () => {
-  const input = { hook_event_name: 'PreToolUse', tool_name: 'Bash', session_id: 'k', cwd: dir, tool_input: { command: 'git status' } };
-  assert.equal(JSON.parse(hook(input).stdout).hookSpecificOutput.updatedInput.command, 'rtk git status');
-  const s = path.join(process.env.CLAUDE_CONFIG_DIR, 'settings.json');
-  fs.writeFileSync(s, JSON.stringify({ hooks: { PreToolUse: [{ hooks: [{ command: 'rtk hook claude' }] }] } }));
-  assert.equal(hook(input).stdout, ''); fs.unlinkSync(s);
-});
 test('shows which model did each task, subagents included', () => {
   const p = path.join(process.env.CLAUDE_CONFIG_DIR, 'projects', 'x'), sub = path.join(p, 's', 'subagents'); fs.mkdirSync(sub, { recursive: true });
   const user = (text, m) => ({ type: 'user', cwd: '/code/shop', timestamp: `2026-01-01T00:0${m}:00Z`, message: { role: 'user', content: text } });

@@ -8,7 +8,7 @@ module.exports = (input) => {
   let before = 0, after = 0;
   const shrink = text => {
     const small = squeeze(text, tool_input?.command, seen);
-    if (small.length > text.length * 0.85) { for (const l of text.split('\n')) seen.add(l); return text; }
+    if (small.length + 150 > text.length * 0.85) { for (const l of text.split('\n')) seen.add(l); return text; }
     const dir = file('outputs'); // where run_code can read it
     fs.mkdirSync(dir, { recursive: true });
     const saved = path.join(dir, `oc-${crypto.createHash('sha1').update(text).digest('hex').slice(0, 10)}.txt`);

@@ -30,7 +30,7 @@
     ],
     "PreToolUse": [
       {
-        "matcher": "^(Agent|Task|Edit|Write|Bash|mcp__Claude_Browser__(computer|browser_batch))$",
+        "matcher": "^(Agent|Task|Edit|Write|mcp__Claude_Browser__(computer|browser_batch))$",
         "hooks": [
           {
             "type": "command",
